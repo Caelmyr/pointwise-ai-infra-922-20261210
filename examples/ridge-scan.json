@@ -1,0 +1,93 @@
+{
+  "scans": [
+    {
+      "tile": "west-field",
+      "rows": [
+        {
+          "offset": 0,
+          "label": "a"
+        },
+        {
+          "offset": 1,
+          "label": "b"
+        },
+        {
+          "offset": 2,
+          "label": "a"
+        },
+        {
+          "offset": 3,
+          "label": "a"
+        },
+        {
+          "offset": 4,
+          "label": "a"
+        },
+        {
+          "offset": 5,
+          "valid": false,
+          "label": "glare"
+        }
+      ]
+    },
+    {
+      "tile": "center",
+      "rows": [
+        {
+          "offset": 0,
+          "label": "b"
+        },
+        {
+          "offset": 1,
+          "label": "c"
+        },
+        {
+          "offset": 2,
+          "label": "a"
+        },
+        {
+          "offset": 3,
+          "label": "a"
+        },
+        {
+          "offset": 4,
+          "valid": false,
+          "label": "glare"
+        },
+        {
+          "offset": 5,
+          "label": "d"
+        }
+      ]
+    },
+    {
+      "tile": "east-tip",
+      "rows": [
+        {
+          "offset": 0,
+          "label": "a"
+        },
+        {
+          "offset": 1,
+          "label": "a"
+        },
+        {
+          "offset": 2,
+          "label": "b"
+        },
+        {
+          "offset": 3,
+          "label": "c"
+        },
+        {
+          "offset": 4,
+          "label": "e"
+        },
+        {
+          "offset": 5,
+          "label": "b"
+        }
+      ]
+    }
+  ]
+}

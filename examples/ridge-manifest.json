@@ -1,0 +1,18 @@
+{
+  "case": "ridge",
+  "legend": "PL-4",
+  "tiles": [
+    {
+      "tile": "west-field",
+      "slots": 6
+    },
+    {
+      "tile": "center",
+      "slots": 6
+    },
+    {
+      "tile": "east-tip",
+      "slots": 6
+    }
+  ]
+}

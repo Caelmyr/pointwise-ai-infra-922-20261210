@@ -1,0 +1,14 @@
+{
+  "case": "bench",
+  "legend": "PL-4",
+  "tiles": [
+    {
+      "tile": "upper",
+      "slots": 5
+    },
+    {
+      "tile": "lower",
+      "slots": 5
+    }
+  ]
+}

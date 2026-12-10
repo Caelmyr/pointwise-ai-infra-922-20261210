@@ -1,0 +1,15 @@
+# Sample desk records and interfaces
+
+The demo uses synthetic observations from polarizing images. A room operator registers a mount with its `case`, its installed `legend`, and an ordered `tiles` array. Each tile declares `tile` and `slots`. Tile order is physical pickup order. Positions are zero-based. Case, tile, desk and cassette serials use lowercase ASCII letters, digits and hyphens. A mount allows up to 64 tiles and 4,096 positions in total.
+
+POST a `scans` array to `/scan/{case}`. Each scan contains `tile` and `rows`. Send exactly one row per declared position, including covered positions. An eligible row carries `offset` and `label`. A covered row carries `offset` and boolean `valid: false`. Covered positions may carry arbitrary scanner notes. A row with `valid` absent is eligible. Exactly repeated normalized scans are idempotent, including permutations in row order and changes limited to ignored scanner notes. A conflicting scan aborts the entire upload. `/inspect/{case}/{tile}` returns one tile's coverage and `/counts/{case}` summarizes its frozen mount. A missing scan and a recorded all-covered scan have distinct states.
+
+## Cassette and reader files
+
+`POST /stamp/{case}/{serial}` accepts an empty object and stamps the fixed `museum-direct` table from a complete observed mount. The storage limits apply to payload bytes. Eight bits occupy one byte and fill is zero at the end of the last byte. The leading envelope uses the 8 byte `PLCARD\x01\x00` marker, a four-byte unsigned big-endian header length, canonical ASCII JSON, payload bytes, and a 32-byte SHA-256 of all preceding bytes. The header seals inventory, evidence and sequence identities and records useful bits, the book and physical positions. It contains no copy of the observed labels. `GET /box/{case}/{serial}` shows payload and compatibility details. Use `export` to copy the full frame.
+
+Legend `PL-4` defines `a` through `e` at indices 0 through 4. Fixed direct wire words for `a,b,c,d` are `00,01,10,11`. The wired reader also understands `museum-escape`, with fixed words for `a,b,c` and `11` followed by the three-bit legend index for other entries. The mobile reader additionally loads canonical `cabinet-dense` tables up to three bits. Canonical assignments sort by positive width and then legend key. The wired desk allows five payload bytes and the mobile desk allows four.
+
+`POST /pull/{case}/{serial}/{desk}` mounts the stored frame and records the desk's immutable picklist. Each row records the physical tile, offset, decoded label and destination drawer. `GET /picklist/{case}/{serial}/{desk}` returns the persisted result after a restart. `/rack-check/{case}/{serial}/{desk}` takes a `drawers` map and compares the reported inventory and stored pick list. `device-read` decodes a file independently of the issuing shelf.
+
+Malformed JSON yields HTTP 400. A missing mount, cassette, route or receipt yields 404. A conflicting scan or an incomplete mount yields 409. Oversized requests yield 413. Other protocol/checking failures yield 422. The local CLI returns a JSON diagnostic and status 2 for invalid actions.

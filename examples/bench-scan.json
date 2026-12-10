@@ -1,0 +1,56 @@
+{
+  "scans": [
+    {
+      "tile": "upper",
+      "rows": [
+        {
+          "offset": 0,
+          "label": "a"
+        },
+        {
+          "offset": 1,
+          "label": "c"
+        },
+        {
+          "offset": 2,
+          "label": "b"
+        },
+        {
+          "offset": 3,
+          "valid": false,
+          "label": "glare"
+        },
+        {
+          "offset": 4,
+          "label": "a"
+        }
+      ]
+    },
+    {
+      "tile": "lower",
+      "rows": [
+        {
+          "offset": 0,
+          "label": "d"
+        },
+        {
+          "offset": 1,
+          "valid": false,
+          "label": "glare"
+        },
+        {
+          "offset": 2,
+          "label": "a"
+        },
+        {
+          "offset": 3,
+          "label": "b"
+        },
+        {
+          "offset": 4,
+          "label": "d"
+        }
+      ]
+    }
+  ]
+}
