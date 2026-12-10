@@ -31,6 +31,14 @@ def exact_fields(value, names, field):
         raise CardFault("bad-fields", f"{field} missing {missing}; unexpected {extra}")
 
 
+def optional_fields(value, allowed, field):
+    dictionary(value, field)
+    extra = sorted(value.keys() - set(allowed))
+    if extra:
+        raise CardFault("bad-fields", f"{field} has unexpected {extra}")
+    return value
+
+
 def canonical(value):
     return json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":")).encode("ascii")
 

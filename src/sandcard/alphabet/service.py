@@ -1,8 +1,10 @@
 """Read and write finite prefix words with bounded hardware tables."""
+from itertools import combinations_with_replacement
+
 from sandcard.inventory.contracts import CardFault, LIBRARY
 from sandcard.inventory.service import dictionary, exact_fields
 
-from .contracts import CodeBook, DIALECTS, ESCAPE, STANDARD
+from .contracts import CodeBook, DIALECTS, DENSE, ESCAPE, STANDARD
 
 
 def canonical_words(lengths):
@@ -20,6 +22,37 @@ def canonical_words(lengths):
         code += 1
         previous = width
     return words
+
+
+def dense_lengths(frequencies):
+    """Choose canonical cabinet-dense lengths minimizing total useful bits.
+
+    Only classes with a positive observed frequency need words. Every
+    one-to-three-bit length assignment whose canonical tree fits the three-bit
+    prefix slots is priced with the box's actual integer frequencies, then the
+    cheapest (and on ties the narrowest, lexicographically smallest) one wins.
+    """
+    active = sorted(label for label, weight in frequencies.items() if weight)
+    if not active:
+        raise CardFault("no-labels", "a cabinet-dense box requires at least one observed class")
+    candidates = []
+    for widths in combinations_with_replacement(range(1, 4), len(active)):
+        lengths = dict(zip(active, widths))
+        try:
+            canonical_words(dict(lengths))
+        except CardFault:
+            continue
+        cost = sum(frequencies[label] * lengths[label] for label in active)
+        candidates.append((cost, tuple(lengths[label] for label in active), lengths))
+    if not candidates:
+        raise CardFault("prefix-capacity", "the observed classes exceed the three-bit cabinet table")
+    return min(candidates, key=lambda option: (option[0], option[1]))[2]
+
+
+def dense_book(revision, frequencies):
+    """Build the canonical cabinet-dense table for the observed frequencies."""
+    lengths = dense_lengths(frequencies)
+    return parse_book({"format": DENSE, "legend": revision, "words": canonical_words(lengths)})
 
 
 def parse_book(document):

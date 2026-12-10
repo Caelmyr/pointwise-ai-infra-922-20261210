@@ -25,6 +25,20 @@ def check_slot(tape, desk):
         raise CardFault("desk-width", f"a prefix is wider than desk {desk.name}'s reader")
 
 
+def desk_compatibility(tape):
+    """Report every installed desk's actual slot/format decision for a frame."""
+    result = {}
+    for name, desk in DESKS.items():
+        try:
+            check_slot(tape, desk)
+        except CardFault as error:
+            result[name] = {"mountable": False, **error.as_dict()}
+        else:
+            result[name] = {"mountable": True, "payload_limit": desk.payload_limit,
+                            "width": desk.width, "hardware": desk.hardware}
+    return result
+
+
 def _sort(observations, legend, desk):
     items = []
     last_offset = {}
